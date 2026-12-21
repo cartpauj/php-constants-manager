@@ -3,7 +3,7 @@ Contributors: cartpauj
 Tags: constants, php, configuration, admin, defines
 Requires at least: 5.0
 Tested up to: 7.1
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -31,6 +31,7 @@ PHP Constants Manager provides a secure and user-friendly interface for managing
 * **Database Storage**: Constants stored safely in a custom database table with full audit trail
 * **Import/Export**: Backup and migrate constants using CSV files with detailed error reporting
 * **WP-CLI Integration**: Manage constants, import/export CSV, and toggle early loading from the terminal via `wp phpcm ...` — ideal for automation, CI/CD, and multi-site provisioning
+* **AI (MCP) Abilities**: On WordPress 6.9+, AI assistants connected through an MCP plugin (such as the MCP Adapter) can list, check, add, change, and delete constants and toggle early loading. Administrators only
 
 = Understanding Predefined Constants =
 
@@ -209,6 +210,9 @@ The Early Loading option is available in the Settings page and automatically man
 7. Help page with comprehensive documentation and best practices
 
 == Changelog ==
+= 1.3.0 =
+* **AI (MCP) abilities**: on WordPress 6.9+, registers abilities through the WordPress Abilities API so AI assistants connected through an MCP plugin (such as the MCP Adapter) can list, get, check, create, update, and delete constants, list every defined constant, read plugin status, and toggle early loading. Requires the `manage_options` capability. No new settings screen.
+
 = 1.2.2 =
 * Bumped WordPress compatibility to 7.1
 * Guard `wp_cache_flush_group()` behind a function check so caching works on WordPress 5.0–6.0

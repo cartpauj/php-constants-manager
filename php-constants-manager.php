@@ -3,7 +3,7 @@
  * Plugin Name: PHP Constants Manager
  * Plugin URI: https://github.com/cartpauj/php-constants-manager
  * Description: Safely manage PHP constants (defines) through the WordPress admin interface
- * Version: 1.2.2
+ * Version: 1.3.0
  * Author: cartpauj
  * Author URI: https://github.com/cartpauj/
  * License: GPL v2 or later
@@ -28,6 +28,10 @@ require_once PHPCM_PLUGIN_DIR . 'includes/class-phpcm-list-table.php';
 require_once PHPCM_PLUGIN_DIR . 'includes/class-phpcm-all-defines-table.php';
 require_once PHPCM_PLUGIN_DIR . 'includes/class-phpcm-db.php';
 require_once PHPCM_PLUGIN_DIR . 'includes/class-phpcm-import-export.php';
+require_once PHPCM_PLUGIN_DIR . 'includes/class-phpcm-abilities.php';
+
+// AI/MCP abilities (WordPress 6.9+ Abilities API; no-op on older versions).
+PHPCM_Abilities::boot();
 
 if (defined('WP_CLI') && WP_CLI) {
     require_once PHPCM_PLUGIN_DIR . 'includes/class-phpcm-cli.php';
